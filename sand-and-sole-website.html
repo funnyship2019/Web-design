@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover men's and women's sandals at Sand & Sole. Call to order with delivery available across Bangladesh.">
+  <meta name="theme-color" content="#f6f2e9">
+  <title>Sand &amp; Sole | Step Into Summer</title>
+  <style>
+    :root {
+      --ink: #173b35;
+      --muted: #68766e;
+      --sea: #1e746d;
+      --sea-dark: #15564f;
+      --sand: #f6f2e9;
+      --cream: #fffdf8;
+      --sun: #e8b65c;
+      --line: #e7e1d5;
+      --shadow: 0 16px 42px rgba(26, 57, 49, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--sand); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    .announcement { background: var(--ink); color: #fff; text-align: center; padding: 9px 16px; font-size: .78rem; letter-spacing: .08em; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(246,242,233,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(23,59,53,.08); }
+    .nav { max-width: 1160px; margin: auto; padding: 17px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -.04em; }
+    .brand span { color: var(--sea); }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: .9rem; color: #49615a; }
+    .nav-links a:hover { color: var(--sea); }
+    .nav-call, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; padding: 12px 20px; color: white; background: var(--sea); font-weight: 700; font-size: .88rem; transition: .2s ease; cursor: pointer; }
+    .nav-call:hover, .button:hover { background: var(--sea-dark); transform: translateY(-2px); }
+    .hero { max-width: 1160px; margin: 0 auto; padding: 54px 24px 68px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; }
+    .eyebrow { color: var(--sea); text-transform: uppercase; letter-spacing: .17em; font-size: .72rem; font-weight: 800; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font: 500 clamp(3rem, 6vw, 5.6rem)/.98 Georgia, "Times New Roman", serif; letter-spacing: -.055em; margin: 17px 0 22px; }
+    h1 em { color: var(--sea); font-weight: 500; }
+    .hero-copy { max-width: 460px; color: var(--muted); font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button.secondary { background: transparent; color: var(--ink); border: 1px solid #c9d1c9; }
+    .button.secondary:hover { background: #e9eee8; }
+    .hero-note { margin-top: 24px; font-size: .8rem; color: var(--muted); }
+    .hero-image { position: relative; min-height: 470px; border-radius: 48% 48% 18px 18px; overflow: hidden; box-shadow: var(--shadow); background: #d7e2d8; }
+    .hero-image img { width: 100%; height: 100%; min-height: 470px; object-fit: cover; display: block; }
+    .image-tag { position: absolute; bottom: 22px; left: 22px; padding: 12px 17px; background: rgba(255,253,248,.92); border-radius: 12px; font: 1rem Georgia, serif; }
+    .section { padding: 76px 24px; }
+    .section-inner { max-width: 1160px; margin: auto; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+    h2 { font: 500 clamp(2.2rem, 4vw, 3.4rem)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.04em; margin: 10px 0 0; }
+    .section-intro { color: var(--muted); max-width: 380px; margin: 0; font-size: .93rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 24px; }
+    .filter { border: 1px solid #d9ded6; color: #4e625b; background: transparent; border-radius: 999px; padding: 9px 16px; font: inherit; font-size: .82rem; cursor: pointer; }
+    .filter.active, .filter:hover { background: var(--ink); border-color: var(--ink); color: white; }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .product { background: var(--cream); border: 1px solid rgba(23,59,53,.06); border-radius: 16px; overflow: hidden; box-shadow: 0 7px 24px rgba(26,57,49,.04); transition: transform .22s, box-shadow .22s; }
+    .product:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .product[hidden] { display: none; }
+    .product-photo { aspect-ratio: 1.16 / 1; overflow: hidden; background: #e8e5dc; position: relative; }
+    .product-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s; }
+    .product:hover .product-photo img { transform: scale(1.045); }
+    .product-tag { position: absolute; top: 13px; left: 13px; background: rgba(255,253,248,.94); color: var(--ink); border-radius: 999px; padding: 6px 10px; font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .product-info { padding: 18px; }
+    .product-info h3 { font: 1.25rem Georgia, serif; margin: 0 0 5px; }
+    .product-desc { color: var(--muted); font-size: .82rem; margin-bottom: 15px; min-height: 40px; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .price { font-weight: 800; font-size: .95rem; }
+    .price small { display: block; color: var(--muted); font-size: .67rem; font-weight: 500; }
+    .order-button { border: 0; border-radius: 999px; padding: 10px 13px; background: #e6f0e9; color: var(--sea-dark); font-size: .76rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .order-button:hover { background: #d3e6d9; }
+    .note { color: var(--muted); font-size: .76rem; margin: 20px 0 0; }
+    .story { background: #e4eee6; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .story-art { border-radius: 18px; overflow: hidden; height: 360px; }
+    .story-art img { width: 100%; height: 100%; object-fit: cover; }
+    .story-copy p { color: #5d7067; max-width: 480px; }
+    .perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+    .perk { border-top: 1px solid #c8d8cc; padding-top: 13px; font-size: .82rem; font-weight: 700; }
+    .perk span { display: block; color: var(--muted); font-size: .74rem; font-weight: 400; margin-top: 3px; }
+    .contact { background: var(--ink); color: white; text-align: center; padding: 76px 24px; }
+    .contact .eyebrow { color: #b9d6c5; }
+    .contact h2 { max-width: 650px; margin: 12px auto 16px; }
+    .contact p { color: #c2d1c9; max-width: 510px; margin: 0 auto 26px; }
+    .contact .button { background: var(--sun); color: #243d34; }
+    .contact .button:hover { background: #f1c979; }
+    .phone-number { display: block; margin-top: 15px; color: #d8e6dc; font-size: .9rem; letter-spacing: .05em; }
+    footer { background: #102d28; color: #b8c9bf; padding: 22px 24px; font-size: .76rem; }
+    .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-inner strong { color: white; font-family: Georgia, serif; font-size: 1rem; }
+    .mobile-call { display: none; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 42px; }
+      .hero-image, .hero-image img { min-height: 360px; }
+      .hero-image { border-radius: 42% 42% 16px 16px; }
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .story-grid { gap: 30px; }
+    }
+    @media (max-width: 560px) {
+      .nav { padding: 14px 18px; }
+      .nav-links { display: none; }
+      .nav-call { padding: 10px 14px; font-size: .78rem; }
+      .hero { padding: 38px 19px 50px; }
+      .hero-image, .hero-image img { min-height: 300px; }
+      .section { padding: 58px 18px; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 14px; }
+      .products { gap: 12px; }
+      .product-info { padding: 13px; }
+      .product-info h3 { font-size: 1.05rem; }
+      .product-desc { font-size: .75rem; min-height: 54px; }
+      .product-bottom { align-items: start; flex-direction: column; }
+      .order-button { width: 100%; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-art { height: 260px; }
+      .perks { grid-template-columns: 1fr; }
+      .mobile-call { display: flex; position: fixed; z-index: 20; bottom: 14px; left: 14px; right: 14px; box-shadow: 0 8px 25px rgba(0,0,0,.22); }
+      footer { padding-bottom: 82px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A LITTLE SUMMER FEELING, DELIVERED ACROSS BANGLADESH</div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">Sand <span>&amp;</span> Sole</a>
+      <div class="nav-links">
+        <a href="#collection">Collection</a>
+        <a href="#about">Our Story</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-call" href="tel:+8801780195913" aria-label="Call Sand and Sole">☎ Call to order</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Easy days. Happy feet.</div>
+        <h1>Step into<br><em>your sunshine.</em></h1>
+        <p class="hero-copy">Meet your new everyday favourites. Explore relaxed styles for men and women, made for wherever the day takes you.</p>
+        <div class="hero-actions">
+          <a class="button" href="#collection">Explore the collection <span aria-hidden="true">↘</span></a>
+          <a class="button secondary" href="tel:+8801780195913">☎ Call us</a>
+        </div>
+        <p class="hero-note">Based in Mymensingh · Delivery available across Bangladesh</p>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Relaxed summer fashion by the coast" fetchpriority="high">
+        <div class="image-tag">Find your summer stride.</div>
+      </div>
+    </section>
+
+    <section class="section" id="collection">
+      <div class="section-inner">
+        <div class="section-head">
+          <div><div class="eyebrow">Made for sunny days</div><h2>Find your pair.</h2></div>
+          <p class="section-intro">Browse our sample collection. Tap “Call to order” to speak with us about a style, size and current price.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter sandals">
+          <button class="filter active" data-filter="all" type="button">All sandals</button>
+          <button class="filter" data-filter="men" type="button">Men</button>
+          <button class="filter" data-filter="women" type="button">Women</button>
+        </div>
+        <div class="products">
+          <article class="product" data-category="men">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Brown casual men's sandals" loading="lazy"><span class="product-tag">Men</span></div>
+            <div class="product-info"><h3>Coastal Classic</h3><p class="product-desc">An easy-going everyday look with a timeless feel.</p><div class="product-bottom"><div class="price">Call for price<small>Ask about available sizes</small></div><a class="order-button" href="tel:+8801780195913">☎ Call to order</a></div></div>
+          </article>
+          <article class="product" data-category="women">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Women's summer sandals" loading="lazy"><span class="product-tag">Women</span></div>
+            <div class="product-info"><h3>Sunny Day</h3><p class="product-desc">A light, versatile style for relaxed summer outfits.</p><div class="product-bottom"><div class="price">Call for price<small>Ask about available sizes</small></div><a class="order-button" href="tel:+8801780195913">☎ Call to order</a></div></div>
+          </article>
+          <article class="product" data-category="men">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1621996659490-3275b4d0d951?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Casual men's open footwear" loading="lazy"><span class="product-tag">Men</span></div>
+            <div class="product-info"><h3>Weekend Escape</h3><p class="product-desc">A laid-back option for everyday plans and outings.</p><div class="product-bottom"><div class="price">Call for price<small>Ask about available sizes</small></div><a class="order-button" href="tel:+8801780195913">☎ Call to order</a></div></div>
+          </article>
+          <article class="product" data-category="women">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Women's open-toe summer footwear" loading="lazy"><span class="product-tag">Women</span></div>
+            <div class="product-info"><h3>Island Breeze</h3><p class="product-desc">A simple statement to take you from day to day.</p><div class="product-bottom"><div class="price">Call for price<small>Ask about available sizes</small></div><a class="order-button" href="tel:+8801780195913">☎ Call to order</a></div></div>
+          </article>
+          <article class="product" data-category="men">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Summer sandal sample" loading="lazy"><span class="product-tag">Men</span></div>
+            <div class="product-info"><h3>Easy Traveller</h3><p class="product-desc">A relaxed look for the everyday explorer.</p><div class="product-bottom"><div class="price">Call for price<small>Ask about available sizes</small></div><a class="order-button" href="tel:+8801780195913">☎ Call to order</a></div></div>
+          </article>
+          <article class="product" data-category="women">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Casual sandal sample" loading="lazy"><span class="product-tag">Women</span></div>
+            <div class="product-info"><h3>Seaside Comfort</h3><p class="product-desc">A versatile pick for sunny afternoons and casual days.</p><div class="product-bottom"><div class="price">Call for price<small>Ask about available sizes</small></div><a class="order-button" href="tel:+8801780195913">☎ Call to order</a></div></div>
+          </article>
+        </div>
+        <p class="note">Please note: Product names and photographs are temporary design samples, not verified stock. Confirm the actual product, size and price by phone.</p>
+      </div>
+    </section>
+
+    <section class="section story" id="about">
+      <div class="section-inner story-grid">
+        <div class="story-art"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Turquoise sea and sandy tropical beach" loading="lazy"></div>
+        <div class="story-copy">
+          <div class="eyebrow">A little getaway, every day</div>
+          <h2>Comfort for wherever life takes you.</h2>
+          <p>From everyday errands to relaxed weekends, find a pair that fits your style. Sand &amp; Sole brings men's and women's sandal styles together in one easy place.</p>
+          <div class="perks">
+            <div class="perk">For everyone<span>Men's and women's styles</span></div>
+            <div class="perk">Easy ordering<span>Talk to us directly</span></div>
+            <div class="perk">Nationwide<span>Delivery across Bangladesh</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="eyebrow">Your next favourite pair is a call away</div>
+      <h2>Ready to find your sole mate?</h2>
+      <p>Call us to ask about styles, sizes, prices and delivery. We’ll be happy to help.</p>
+      <a class="button" href="tel:+8801780195913">☎ &nbsp; Call Sand &amp; Sole</a>
+      <a class="phone-number" href="tel:+8801780195913">01780-195913</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>Sand &amp; Sole</strong>
+      <span>Mymensingh, Bangladesh · Delivery available nationwide</span>
+      <span>© <span id="year"></span> Sand &amp; Sole</span>
+    </div>
+  </footer>
+  <a class="button mobile-call" href="tel:+8801780195913">☎ &nbsp; Call to order · 01780-195913</a>
+
+  <script>
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        const selected = button.dataset.filter;
+        document.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === button));
+        document.querySelectorAll('.product').forEach(card => {
+          card.hidden = selected !== 'all' && card.dataset.category !== selected;
+        });
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
